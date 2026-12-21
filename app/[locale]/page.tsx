@@ -17,6 +17,7 @@ const gray900 = "#0f172a";
 
 // ─── Phone Mockup ─────────────────────────────────────────────────────────────
 function PhoneMockup() {
+  const fr = useLocale() === "fr"
   return (
     <div style={{
       width: 260, height: 520, background: "#1a1f45",
@@ -34,21 +35,21 @@ function PhoneMockup() {
       <div style={{ padding: "12px 14px", background: "#f8f9fe", height: "calc(100% - 28px)", overflowY: "hidden" }}>
         {/* Header */}
         <div style={{ marginBottom: 12 }}>
-          <div style={{ fontSize: 11, color: gray600 }}>Hello, Alex 👋</div>
-          <div style={{ fontSize: 9, color: gray600 }}>Great to see you back!</div>
+          <div style={{ fontSize: 11, color: gray600 }}>{fr ? "Bonjour, Alex 👋" : "Hello, Alex 👋"}</div>
+          <div style={{ fontSize: 9, color: gray600 }}>{fr ? "Content de vous revoir !" : "Great to see you back!"}</div>
         </div>
 
         {/* Search */}
         <div style={{ background: white, borderRadius: 8, padding: "7px 10px", fontSize: 9, color: "#aaa", marginBottom: 10, border: "1px solid #eee" }}>
-          Search jobs, roles or companies
+          {fr ? "Rechercher un poste, un métier ou une entreprise" : "Search jobs, roles or companies"}
         </div>
 
         {/* Recommended */}
-        <div style={{ fontSize: 10, fontWeight: 700, color: gray900, marginBottom: 6 }}>Recommended Jobs</div>
+        <div style={{ fontSize: 10, fontWeight: 700, color: gray900, marginBottom: 6 }}>{fr ? "Offres recommandées" : "Recommended Jobs"}</div>
 
         {[
-          { role: "UI/UX Designer", co: "Innovate Studio", loc: "Lagos, Nigeria", time: "Full-time" },
-          { role: "Product Designer", co: "TechNova", loc: "Lagos, Nigeria", time: "Full-time" },
+          { role: fr ? "Designer UX/UI" : "UI/UX Designer", co: "Innovate Studio", loc: fr ? "Paris, France" : "Lagos, Nigeria", time: fr ? "CDI" : "Full-time" },
+          { role: "Product Designer", co: "TechNova", loc: fr ? "Lyon, France" : "Lagos, Nigeria", time: fr ? "CDI" : "Full-time" },
         ].map((j, i) => (
           <div key={i} style={{ background: white, borderRadius: 8, padding: "8px 10px", marginBottom: 6, border: "1px solid #eee" }}>
             <div style={{ fontSize: 9, fontWeight: 700, color: gray900 }}>{j.role}</div>
@@ -62,10 +63,10 @@ function PhoneMockup() {
 
         {/* Profile strength */}
         <div style={{ background: purple, borderRadius: 10, padding: "10px 12px", marginTop: 8 }}>
-          <div style={{ fontSize: 9, color: "rgba(255,255,255,0.8)", marginBottom: 4 }}>Profile Strength</div>
+          <div style={{ fontSize: 9, color: "rgba(255,255,255,0.8)", marginBottom: 4 }}>{fr ? "Force du profil" : "Profile Strength"}</div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ fontSize: 18, fontWeight: 800, color: white }}>85%</div>
-            <div style={{ fontSize: 8, color: "rgba(255,255,255,0.8)" }}>Great job! Keep it up.</div>
+            <div style={{ fontSize: 8, color: "rgba(255,255,255,0.8)" }}>{fr ? "Bravo ! Continuez ainsi." : "Great job! Keep it up."}</div>
           </div>
           <div style={{ height: 4, background: "rgba(255,255,255,0.25)", borderRadius: 2, marginTop: 6 }}>
             <div style={{ width: "85%", height: "100%", background: white, borderRadius: 2 }} />
@@ -449,7 +450,7 @@ export default function LandingPage() {
                 }}>
                   {plan.highlighted && (
                     <div style={{ position: "absolute", top: -12, left: "50%", transform: "translateX(-50%)", background: "#fbbf24", color: "#1a1a1a", fontSize: 11, fontWeight: 700, padding: "4px 14px", borderRadius: 50 }}>
-                      MOST POPULAR
+                      {locale === "fr" ? "LE PLUS POPULAIRE" : "MOST POPULAR"}
                     </div>
                   )}
                   <div style={{ fontSize: 18, fontWeight: 700, color: white, marginBottom: 4 }}>{plan.name}</div>
