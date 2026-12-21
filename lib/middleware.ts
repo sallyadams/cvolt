@@ -20,7 +20,7 @@ export const TIER_LIMITS: Record<string, TierLimits> = {
   free: {
     ats_scans: 1,
     recruiter_scans: 0,
-    bullets: 3,
+    bullets: 0,
     cover_letters: 0,
     linkedin_summaries: 0,
     tailored_cvs: 0,
@@ -67,6 +67,33 @@ export const TIER_LIMITS: Record<string, TierLimits> = {
   },
 }
 
+type FreeAiUse = "upload" | "scan"
+
+export async function hasFreeAiUse(userId: string, use: FreeAiUse) {
+  const reserved = await prisma.analyticsEvent.findUnique({
+    where: { id: `free-ai-launch:${use}:${userId}` },
+    select: { id: true },
+  })
+  if (reserved) return true
+  if (use === "scan") {
+    return Boolean(await prisma.aTSScan.findFirst({ where: { userId }, select: { id: true } }))
+  }
+  return Boolean(await prisma.analyticsEvent.findFirst({
+    where: { userId, eventName: "cv_uploaded" }, select: { id: true },
+  }))
+}
+
+// Claim before the paid provider call. The event's primary key prevents parallel
+// requests from both using the free allowance, even on different instances.
+export async function reserveFreeAiUse(userId: string, use: FreeAiUse) {
+  if (await hasFreeAiUse(userId, use)) return false
+  const result = await prisma.analyticsEvent.createMany({
+    data: { id: `free-ai-launch:${use}:${userId}`, userId, eventName: `free_ai_${use}_reserved`, properties: "{}" },
+    skipDuplicates: true,
+  })
+  return result.count === 1
+}
+
 export async function checkFeatureAccess(
   userId: string,
   feature: keyof TierLimits
@@ -75,8 +102,6 @@ export async function checkFeatureAccess(
     where: { id: userId },
     select: {
       subscriptionTier: true,
-      aiCreditsUsed: true,
-      aiCreditsLimit: true,
     },
   })
 
@@ -88,21 +113,10 @@ export async function checkFeatureAccess(
   const limits = TIER_LIMITS[tier] || TIER_LIMITS.free
   const limit = limits[feature]
 
-  // For free tier: features with limit 0 are disabled outright; features with
-  // limit > 0 draw from the user's shared credit budget (aiCreditsLimit, default 3).
-  // This prevents a single scan from permanently blocking the account.
-  if (tier === "free") {
-    if (limit === 0) {
-      return { allowed: false, tier, used: 0, limit: 0 }
-    }
-    const used = user.aiCreditsUsed
-    const creditLimit = user.aiCreditsLimit
-    return {
-      allowed: used < creditLimit,
-      tier,
-      used,
-      limit: creditLimit,
-    }
+  if (tier === "free" || !(tier in TIER_LIMITS)) {
+    if (feature !== "ats_scans") return { allowed: false, tier, used: 0, limit: 0 }
+    const used = Number(await hasFreeAiUse(userId, "scan"))
+    return { allowed: used === 0, tier, used, limit: 1 }
   }
 
   // Paid tiers get full access to their enabled features

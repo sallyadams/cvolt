@@ -3,6 +3,7 @@ import { CLAUDE_MODEL } from "@/lib/ai-model"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
+import { reserveFreeAiUse } from "@/lib/middleware"
 import Anthropic from "@anthropic-ai/sdk"
 
 const systemPrompt = `You are a CV parsing engine. Extract structured data from the CV provided.
@@ -41,7 +42,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "CV content is required" }, { status: 400 })
     }
 
-    const anthropic = new Anthropic({ apiKey })
+    if ((text !== undefined && typeof text !== "string") ||
+        (pdfBase64 !== undefined && typeof pdfBase64 !== "string")) {
+      return NextResponse.json({ error: "Invalid CV content" }, { status: 400 })
+    }
+    const account = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { subscriptionTier: true },
+    })
+    if (!account) return NextResponse.json({ error: "Account not found" }, { status: 404 })
+    const free = !["starter", "pro", "premium"].includes(account.subscriptionTier)
+    if (free && ((text?.length ?? 0) > 20000 || (pdfBase64?.length ?? 0) > 2796204)) {
+      return NextResponse.json({ error: "Free CV uploads are limited to a 2 MB PDF or 20,000 characters." }, { status: 413 })
+    }
+    const anthropic = new Anthropic(free ? { apiKey, maxRetries: 0 } : { apiKey })
 
     let rawText: string
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -69,6 +83,10 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "CV text cannot be empty" }, { status: 400 })
       }
       userContent = [{ type: "text", text: `Parse this CV:\n\n${rawText}` }]
+    }
+
+    if (free && !(await reserveFreeAiUse(session.user.id, "upload"))) {
+      return NextResponse.json({ error: "The free CV upload has already been used." }, { status: 402 })
     }
 
     const response = await anthropic.messages.create({

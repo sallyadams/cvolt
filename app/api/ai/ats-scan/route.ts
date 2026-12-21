@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { CLAUDE_MODEL } from "@/lib/ai-model"
 import { prisma } from "@/lib/prisma"
 import Anthropic from "@anthropic-ai/sdk"
-import { requireAuthAndFeature, incrementAICredits } from "@/lib/middleware"
+import { requireAuthAndFeature, incrementAICredits, reserveFreeAiUse } from "@/lib/middleware"
 import { resolveCvText } from "@/lib/cv-text"
 
 function stripCodeFences(text: string): string {
@@ -50,7 +50,8 @@ export async function POST(req: NextRequest) {
       where: { id: userId },
       select: { subscriptionTier: true },
     })
-    const isPremium = user?.subscriptionTier !== "free"
+    if (!user) return NextResponse.json({ error: "Account not found" }, { status: 404 })
+    const isPremium = ["starter", "pro", "premium"].includes(user.subscriptionTier)
 
     const apiKey = process.env.ANTHROPIC_API_KEY
     if (!apiKey) {
@@ -58,7 +59,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "AI service unavailable" }, { status: 500 })
     }
 
-    const anthropic = new Anthropic({ apiKey })
+    const anthropic = new Anthropic(isPremium ? { apiKey } : { apiKey, maxRetries: 0 })
 
     const systemPrompt = `You are an ATS (Applicant Tracking System) expert. Analyze the CV against the job description (if provided).
 Return ONLY valid JSON with NO markdown, NO code fences, NO extra text — just the raw JSON object:
@@ -86,7 +87,11 @@ Return ONLY valid JSON with NO markdown, NO code fences, NO extra text — just 
       ? `JOB DESCRIPTION:\n${jobDescription}\n\n`
       : "No job description provided — perform a general ATS analysis.\n\n"
 
-    const userMessage = `${jobSection}CANDIDATE CV:\n${cvText}`
+    const userMessage = `${isPremium ? jobSection : jobSection.slice(0, 12000)}CANDIDATE CV:\n${isPremium ? cvText : cvText.slice(0, 20000)}`
+
+    if (!isPremium && !(await reserveFreeAiUse(userId, "scan"))) {
+      return NextResponse.json({ error: "The free scan has already been used.", upgrade_required: true }, { status: 402 })
+    }
 
     console.log(`[ats-scan] Starting scan for cv=${cv_id} user=${userId} textLen=${cvText.length}`)
 

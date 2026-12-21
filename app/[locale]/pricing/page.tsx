@@ -30,7 +30,6 @@ const COPY: Record<"en" | "fr", {
         features: [
           { text: "Upload and store your CV", ok: true },
           { text: "1 ATS scan", ok: true },
-          { text: "3 bullet point improvements", ok: true },
           { text: "Application tracker", ok: true },
           { text: "AI CV optimisation", ok: false },
           { text: "Cover letter generator", ok: false },
@@ -84,7 +83,6 @@ const COPY: Record<"en" | "fr", {
         features: [
           { text: "Import et stockage de votre CV", ok: true },
           { text: "1 scan ATS", ok: true },
-          { text: "3 améliorations de points clés", ok: true },
           { text: "Suivi des candidatures", ok: true },
           { text: "Optimisation du CV par l'IA", ok: false },
           { text: "Générateur de lettre de motivation", ok: false },
