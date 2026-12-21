@@ -38,7 +38,7 @@
     "items": [
       "Smart CV builder",
       "AI-powered job matching",
-      "One-click applications",
+      "Tailored CVs and cover letters",
       "Real-time tracking"
     ],
     "subtitle": "Everything in ONE place."
@@ -59,8 +59,8 @@
       },
       {
         "num": "3",
-        "title": "Apply Easily",
-        "desc": "Apply in one tap + send personalised messages."
+        "title": "Prepare Your Application",
+        "desc": "Tailor your CV and cover letter, then apply on the employer’s website."
       },
       {
         "num": "4",
@@ -79,7 +79,7 @@
       },
       {
         "title": "Speed",
-        "desc": "Apply in seconds"
+        "desc": "Prepare your documents faster"
       },
       {
         "title": "AI Optimisation",
@@ -90,8 +90,8 @@
         "desc": "Dashboard that keeps you updated"
       },
       {
-        "title": "Direct Employer Connection",
-        "desc": "Get noticed by the right companies"
+        "title": "Targeted Applications",
+        "desc": "Adapt your documents to each job posting"
       }
     ]
   },
@@ -155,7 +155,7 @@
       },
       {
         "name": "Pro",
-        "price": "€9",
+        "price": "€7",
         "period": "per month",
         "desc": "For serious job seekers",
         "features": [
@@ -172,7 +172,7 @@
       },
       {
         "name": "Premium",
-        "price": "€19",
+        "price": "€15",
         "period": "per month",
         "desc": "For an intensive job search",
         "features": [
