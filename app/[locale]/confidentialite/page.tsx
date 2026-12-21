@@ -43,7 +43,7 @@ export default async function Confidentialite({ params }: { params: Promise<{ lo
           <li>Anthropic PBC (États-Unis) — traitement par IA.</li>
           <li>Stripe (Irlande / États-Unis) — paiement.</li>
           <li>Vercel Inc. (États-Unis) — hébergement du site.</li>
-          <li><Todo>prestataire de base de données et pays</Todo> — stockage des comptes et des CV.</li>
+          <li>Neon (Databricks), région AWS Virginie du Nord (États-Unis) — stockage des comptes et des CV.</li>
           <li>Les employeurs qui publient une offre sur cvolt reçoivent uniquement les candidatures que vous leur envoyez vous-même.</li>
         </ul>
         <p>
