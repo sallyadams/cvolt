@@ -29,6 +29,7 @@ interface UserStats {
   totalScans: number
   lastScore: number | null
   subscriptionTier: string
+  launchNotification: boolean
   aiCreditsUsed: number
   aiCreditsLimit: number
 }
@@ -72,6 +73,34 @@ export default function DashboardPage() {
   const [stats, setStats] = useState<UserStats | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [showUpgradeBanner, setShowUpgradeBanner] = useState(false)
+  const [savingNotification, setSavingNotification] = useState(false)
+  const [notificationError, setNotificationError] = useState(false)
+  const [french, setFrench] = useState(false)
+
+  useEffect(() => {
+    const language = document.cookie.split("; ").find(part => part.startsWith("NEXT_LOCALE="))?.split("=")[1]
+    setFrench(language === "fr" || (!language && navigator.language.toLowerCase().startsWith("fr")))
+  }, [])
+
+  const toggleLaunchNotification = async () => {
+    if (!stats || savingNotification) return
+    setSavingNotification(true)
+    setNotificationError(false)
+    try {
+      const response = await fetch("/api/dashboard/stats", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ launchNotification: !stats.launchNotification }),
+      })
+      if (!response.ok) throw new Error("Unable to save")
+      const data = await response.json()
+      setStats(previous => previous ? { ...previous, launchNotification: data.launchNotification } : previous)
+    } catch {
+      setNotificationError(true)
+    } finally {
+      setSavingNotification(false)
+    }
+  }
 
   const fetchStats = useCallback(async () => {
     try {
@@ -187,18 +216,18 @@ export default function DashboardPage() {
 
               {/* Usage */}
               <div style={{ background: white, borderRadius: 20, padding: "28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", border: "1px solid #f0f0f0" }}>
-                <div style={{ fontSize: 13, fontWeight: 600, color: gray600, marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.06em" }}>Monthly Usage</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: gray600, marginBottom: 16, textTransform: "uppercase", letterSpacing: "0.06em" }}>{tier === "free" ? "Free ATS scan" : "Monthly Usage"}</div>
                 <div style={{ marginBottom: 10 }}>
                   <div style={{ background: "#f1f5f9", borderRadius: 50, height: 10, overflow: "hidden", marginBottom: 8 }}>
                     <div style={{ width: `${usagePct}%`, height: "100%", background: usagePct > 80 ? "#ef4444" : purple, borderRadius: 50, transition: "width 0.5s" }} />
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: gray600 }}>
                     <span>{stats?.aiCreditsUsed ?? 0} used</span>
-                    <span>{stats?.aiCreditsLimit ?? 3} limit</span>
+                    <span>{stats?.aiCreditsLimit ?? (tier === "free" ? 1 : 3)} limit</span>
                   </div>
                 </div>
                 <p style={{ fontSize: 12, color: gray600, margin: "12px 0 0" }}>
-                  {tier === "free" ? "Upgrade for more AI operations" : "AI operations this month"}
+                  {tier === "free" ? "One ATS scan per free account" : "AI operations this month"}
                 </p>
               </div>
             </div>
@@ -227,8 +256,8 @@ export default function DashboardPage() {
             </div>
 
             {/* Getting started / Upgrade */}
-            {tier === "free" && (
-              <div style={{
+            {stats && tier === "free" && (
+              <div id="pro-notify" style={{
                 background: `linear-gradient(135deg, ${navy} 0%, #1a1f45 100%)`,
                 borderRadius: 20, padding: "32px", display: "flex", alignItems: "center", justifyContent: "space-between",
                 gap: 24, flexWrap: "wrap",
@@ -236,27 +265,29 @@ export default function DashboardPage() {
               }}>
                 <div>
                   <div style={{ fontSize: 20, fontWeight: 800, color: white, marginBottom: 8, letterSpacing: "-0.02em" }}>
-                    Unlock the full career engine ⚡
+                    {french ? "Suivez le lancement de Pro" : "Get the Pro launch update"}
                   </div>
                   <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", margin: "0 0 16px", maxWidth: 420 }}>
-                    Unlimited ATS scans, AI CV optimisation, smart job matching, interview prep, cover letters, and more.
+                    {french
+                      ? "Une analyse ATS gratuite par compte. Inscrivez-vous pour recevoir uniquement l’e-mail de lancement de Pro."
+                      : "One free ATS scan per account. Opt in for a one-time email about the Pro launch."}
                   </p>
-                  <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-                    {["Unlimited scans", "AI optimisation", "Interview prep", "Cover letters"].map(f => (
-                      <span key={f} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "rgba(255,255,255,0.7)" }}>
-                        <span style={{ color: "#4ade80" }}>✓</span> {f}
-                      </span>
-                    ))}
-                  </div>
+                  <p aria-live="polite" style={{ color: "#e2e8f0", fontSize: 14, marginBottom: 0 }}>
+                    {notificationError
+                      ? (french ? "Impossible d’enregistrer votre choix. Réessayez." : "Could not save your preference. Please try again.")
+                      : stats.launchNotification
+                        ? (french ? "Inscription enregistrée. Vous pouvez l’annuler ici." : "You’re on the list. You can opt out here.")
+                        : ""}
+                  </p>
                 </div>
-                <Link href="/upgrade" style={{
+                <button type="button" onClick={toggleLaunchNotification} disabled={savingNotification} style={{
                   background: purple, color: white, fontWeight: 700, fontSize: 15,
-                  padding: "14px 28px", borderRadius: 12, textDecoration: "none",
-                  boxShadow: "0 4px 16px rgba(124,92,252,0.4)", flexShrink: 0,
-                  whiteSpace: "nowrap",
+                  padding: "14px 24px", borderRadius: 12, cursor: savingNotification ? "wait" : "pointer",
                 }}>
-                  Upgrade to Pro — €7/mo
-                </Link>
+                  {savingNotification ? (french ? "Enregistrement…" : "Saving…")
+                    : stats.launchNotification ? (french ? "Me désinscrire" : "Opt out")
+                    : (french ? "M’avertir du lancement de Pro" : "Notify me about the Pro launch")}
+                </button>
               </div>
             )}
           </>
