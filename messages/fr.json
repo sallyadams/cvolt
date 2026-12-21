@@ -38,7 +38,7 @@
     "items": [
       "Créateur de CV intelligent",
       "Matching d'emplois par IA",
-      "Candidatures en un clic",
+      "CV et lettres adaptés à chaque offre",
       "Suivi en temps réel"
     ],
     "subtitle": "Tout en UN seul endroit."
@@ -59,8 +59,8 @@
       },
       {
         "num": "3",
-        "title": "Postulez facilement",
-        "desc": "Postulez en un tap + envoyez des messages personnalisés."
+        "title": "Préparez votre candidature",
+        "desc": "Adaptez votre CV et votre lettre, puis envoyez-les sur le site de l’employeur."
       },
       {
         "num": "4",
@@ -79,7 +79,7 @@
       },
       {
         "title": "Rapidité",
-        "desc": "Postulez en secondes"
+        "desc": "Préparez vos documents plus rapidement"
       },
       {
         "title": "Optimisation IA",
@@ -90,8 +90,8 @@
         "desc": "Dashboard qui vous tient informé"
       },
       {
-        "title": "Connexion directe employeur",
-        "desc": "Soyez remarqué par les bonnes entreprises"
+        "title": "Candidatures personnalisées",
+        "desc": "Adaptez votre dossier aux attentes de chaque offre"
       }
     ]
   },
@@ -155,7 +155,7 @@
       },
       {
         "name": "Pro",
-        "price": "€9",
+        "price": "7 €",
         "period": "par mois",
         "desc": "Pour les chercheurs d'emploi sérieux",
         "features": [
@@ -172,7 +172,7 @@
       },
       {
         "name": "Premium",
-        "price": "€19",
+        "price": "15 €",
         "period": "par mois",
         "desc": "Pour une recherche intensive",
         "features": [
