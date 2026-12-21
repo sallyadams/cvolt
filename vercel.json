@@ -1,5 +1,5 @@
 {
-  "buildCommand": "prisma generate && next build",
+  "buildCommand": "prisma generate && if [ -n \"$DATABASE_URL\" ]; then prisma db push --skip-generate; fi && next build",
   "installCommand": "npm install",
   "functions": {
     "app/api/**/*.ts": {
@@ -8,7 +8,7 @@
   },
   "env": {
     "NODE_ENV": "production",
-    "NEXTAUTH_URL": "https://cvolt-app.vercel.app",
-    "NEXT_PUBLIC_APP_URL": "https://cvolt-app.vercel.app"
+    "NEXTAUTH_URL": "https://cvolt.app",
+    "NEXT_PUBLIC_APP_URL": "https://cvolt.app"
   }
 }
