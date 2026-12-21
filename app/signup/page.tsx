@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { signIn } from "next-auth/react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 
 export default function SignupPage() {
   const [email, setEmail] = useState("")
@@ -14,6 +14,7 @@ export default function SignupPage() {
   const [plan, setPlan] = useState<string | null>(null)
   const [callbackUrl, setCallbackUrl] = useState<string | null>(null)
   const router = useRouter()
+  const french = usePathname()?.split("/")[1] === "fr"
 
   // Read ?plan= from URL client-side only (avoids useSearchParams SSR suspension
   // that causes a blank page before JS loads in production).
@@ -21,7 +22,7 @@ export default function SignupPage() {
     try {
       const params = new URLSearchParams(window.location.search)
       const p = params.get("plan")
-      if (p) setPlan(p)
+      if (p) setPlan(p === "gratuit" ? "free" : p)
       const cb = params.get("callbackUrl")
       // only same-site paths, never "//evil.com" or full URLs
       if (cb && cb.startsWith("/") && !cb.startsWith("//")) setCallbackUrl(cb)
@@ -56,16 +57,24 @@ export default function SignupPage() {
 
         if (result?.error) {
           console.error("[signup] auto-login failed:", result.error)
-          setError("Account created but sign-in failed — please log in manually.")
+          setError(french ? "Compte créé. Connectez-vous pour continuer." : "Account created but sign-in failed — please log in manually.")
         } else {
           router.push(destination)
         }
       } else {
-        setError(data.error || "Something went wrong. Please try again.")
+        const frenchErrors: Record<string, string> = {
+          "Email is required": "Indiquez votre adresse e-mail.",
+          "Password is required": "Saisissez un mot de passe.",
+          "Password must be at least 6 characters": "Le mot de passe doit comporter au moins 6 caractères.",
+          "An account with this email already exists": "Un compte existe déjà avec cette adresse e-mail.",
+        }
+        setError(french
+          ? frenchErrors[data.error] ?? "Impossible de créer le compte. Veuillez réessayer."
+          : data.error || "Something went wrong. Please try again.")
       }
     } catch (err) {
       console.error("[signup] unexpected error:", err)
-      setError("Network error. Please check your connection and try again.")
+      setError(french ? "Vérifiez votre connexion, puis réessayez." : "Network error. Please check your connection and try again.")
     } finally {
       setIsLoading(false)
     }
@@ -80,20 +89,21 @@ export default function SignupPage() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Create your CVolt account
+            {french ? "Créez votre compte CVolt" : "Create your CVolt account"}
           </h2>
           {plan && plan !== "free" && (
             <p className="mt-2 text-center text-sm text-indigo-600 font-medium">
-              You&apos;re signing up for the {plan.charAt(0).toUpperCase() + plan.slice(1)} plan
+              {french ? "Vous avez choisi l’offre " : "You’re signing up for the "}
+              {plan.charAt(0).toUpperCase() + plan.slice(1)}{french ? "" : " plan"}
             </p>
           )}
           <p className="mt-2 text-center text-sm text-gray-600">
-            Already have an account?{" "}
+            {french ? "Vous avez déjà un compte ?" : "Already have an account?"}{" "}
             <Link
-              href="/login"
+              href={french ? "/fr/login" : "/login"}
               className="font-medium text-indigo-600 hover:text-indigo-500"
             >
-              Sign in
+              {french ? "Se connecter" : "Sign in"}
             </Link>
           </p>
         </div>
@@ -102,7 +112,7 @@ export default function SignupPage() {
           <div className="rounded-md shadow-sm -space-y-px">
             <div>
               <label htmlFor="fullName" className="sr-only">
-                Full Name
+                {french ? "Nom complet" : "Full Name"}
               </label>
               <input
                 id="fullName"
@@ -110,14 +120,14 @@ export default function SignupPage() {
                 type="text"
                 autoComplete="name"
                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Full Name (optional)"
+                placeholder={french ? "Nom complet (facultatif)" : "Full Name (optional)"}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
               />
             </div>
             <div>
               <label htmlFor="email" className="sr-only">
-                Email address
+                {french ? "Adresse e-mail" : "Email address"}
               </label>
               <input
                 id="email"
@@ -126,14 +136,14 @@ export default function SignupPage() {
                 autoComplete="email"
                 required
                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Email address"
+                placeholder={french ? "Adresse e-mail" : "Email address"}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div>
               <label htmlFor="password" className="sr-only">
-                Password
+                {french ? "Mot de passe" : "Password"}
               </label>
               <input
                 id="password"
@@ -143,7 +153,7 @@ export default function SignupPage() {
                 required
                 minLength={6}
                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Password (min. 6 characters)"
+                placeholder={french ? "Mot de passe (6 caractères minimum)" : "Password (min. 6 characters)"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -162,7 +172,9 @@ export default function SignupPage() {
               disabled={isLoading}
               className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
             >
-              {isLoading ? "Creating account…" : "Create account"}
+              {isLoading
+                ? (french ? "Création du compte…" : "Creating account…")
+                : (french ? "Créer mon compte" : "Create account")}
             </button>
           </div>
 
@@ -173,7 +185,7 @@ export default function SignupPage() {
               </div>
               <div className="relative flex justify-center text-sm">
                 <span className="px-2 bg-gray-50 text-gray-500">
-                  Or continue with
+                  {french ? "Ou continuer avec" : "Or continue with"}
                 </span>
               </div>
             </div>
@@ -202,7 +214,7 @@ export default function SignupPage() {
                     d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                   />
                 </svg>
-                Sign up with Google
+                {french ? "S’inscrire avec Google" : "Sign up with Google"}
               </button>
             </div>
           </div>

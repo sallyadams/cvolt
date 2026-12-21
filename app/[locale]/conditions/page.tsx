@@ -22,8 +22,8 @@ export default async function Conditions({ params }: { params: Promise<{ locale:
       <Section title="3. Formules et prix">
         <ul>
           <li>Gratuit : 0 €, fonctionnalités et volumes limités.</li>
-          <li>Pro : 9 € TTC par mois.</li>
-          <li>Premium : 19 € TTC par mois.</li>
+          <li>Pro : 7 € TTC par mois.</li>
+          <li>Premium : 15 € TTC par mois.</li>
         </ul>
         <p>Le contenu de chaque formule est décrit sur la page Tarifs au moment de la souscription.</p>
       </Section>
