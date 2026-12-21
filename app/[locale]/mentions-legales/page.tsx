@@ -1,11 +1,12 @@
 import LegalPage, { Section, Todo } from "@/components/LegalPage"
+import { CONTACT_EMAIL } from "@/lib/contact"
 
 export const metadata = { title: "Mentions légales — cvolt" }
 
 export default async function MentionsLegales({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   return (
-    <LegalPage locale={locale} title="Mentions légales" updated="16 novembre 2026">
+    <LegalPage locale={locale} title="Mentions légales" updated="21 décembre 2026">
       <Section title="Éditeur du site">
         <p>
           Le site cvolt est édité par la société <strong>SERVICE FLOW OPERATIONS</strong>, société à responsabilité
@@ -18,7 +19,7 @@ export default async function MentionsLegales({ params }: { params: Promise<{ lo
       </Section>
       <Section id="contact" title="Contact">
         <p>
-          E-mail : <a href="mailto:salamat.adams@outlook.fr">salamat.adams@outlook.fr</a>
+          E-mail : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           <br />Téléphone : 07 67 16 27 84
         </p>
       </Section>

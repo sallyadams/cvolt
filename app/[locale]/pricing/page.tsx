@@ -4,6 +4,7 @@ import { useLocale } from "next-intl"
 import Link from "next/link"
 import { useState } from "react"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
+import { CONTACT_EMAIL } from "@/lib/contact"
 
 const purple = "#7c5cfc"
 const navy = "#0a0e27"
@@ -268,6 +269,7 @@ export default function PricingPage() {
           <Link href={`/${locale}/mentions-legales`} style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{c.legal}</Link>
           <Link href={`/${locale}/confidentialite`} style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{c.privacy}</Link>
           <Link href={`/${locale}/conditions`} style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{c.terms}</Link>
+          <a href={`mailto:${CONTACT_EMAIL}`} style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{CONTACT_EMAIL}</a>
         </div>
       </footer>
     </main>

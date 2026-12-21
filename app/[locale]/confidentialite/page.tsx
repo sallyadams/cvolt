@@ -1,14 +1,15 @@
 import LegalPage, { Section } from "@/components/LegalPage"
+import { CONTACT_EMAIL } from "@/lib/contact"
 
 export const metadata = { title: "Politique de confidentialité — cvolt" }
 
 export default async function Confidentialite({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   return (
-    <LegalPage locale={locale} title="Politique de confidentialité" updated="16 novembre 2026">
+    <LegalPage locale={locale} title="Politique de confidentialité" updated="21 décembre 2026">
       <Section title="Responsable du traitement">
         <p>
-          SERVICE FLOW OPERATIONS, EURL (société en cours d&apos;immatriculation), joignable à <a href="mailto:salamat.adams@outlook.fr">salamat.adams@outlook.fr</a>,
+          SERVICE FLOW OPERATIONS, EURL (société en cours d&apos;immatriculation), joignable à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>,
           est responsable du traitement de vos données personnelles sur cvolt.
         </p>
       </Section>
@@ -68,7 +69,7 @@ export default async function Confidentialite({ params }: { params: Promise<{ lo
       <Section title="Vos droits">
         <p>
           Vous pouvez accéder à vos données, les rectifier, les supprimer, les récupérer (portabilité), vous opposer
-          à certains traitements ou en demander la limitation en écrivant à <a href="mailto:salamat.adams@outlook.fr">salamat.adams@outlook.fr</a>.
+          à certains traitements ou en demander la limitation en écrivant à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (www.cnil.fr).
         </p>
       </Section>

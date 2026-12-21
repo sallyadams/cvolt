@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 // ─── Design tokens ───────────────────────────────────────────────────────────
 const navy = "#0a0e27";
@@ -120,7 +121,7 @@ const FOOTER_HREFS: Record<string, (locale: string) => string> = {
   legal: (l) => `/${l}/mentions-legales`,
   privacy: (l) => `/${l}/confidentialite`,
   terms: (l) => `/${l}/conditions`,
-  contact: (l) => `/${l}/mentions-legales#contact`,
+  contact: () => `mailto:${CONTACT_EMAIL}`,
   employers: () => "/employer/signup",
 }
 
