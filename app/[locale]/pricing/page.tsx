@@ -37,7 +37,7 @@ const COPY: Record<"en" | "fr", {
           { text: "Job matching", ok: false },
           { text: "Interview practice", ok: false },
         ] },
-      { name: "Pro", planKey: "pro", monthly: "€9", desc: "For serious job seekers", highlighted: true, badge: "MOST POPULAR", cta: "Start Pro",
+      { name: "Pro", planKey: "pro", monthly: "€7", desc: "For serious job seekers", highlighted: true, badge: "MOST POPULAR", cta: "Start Pro",
         features: [
           { text: "20 ATS scans", ok: true },
           { text: "15 recruiter scans", ok: true },
@@ -49,7 +49,7 @@ const COPY: Record<"en" | "fr", {
           { text: "AI career coach (50 messages)", ok: true },
           { text: "Bullet point improver", ok: true },
         ] },
-      { name: "Premium", planKey: "premium", monthly: "€19", desc: "For an intensive job search", highlighted: false, badge: "NO LIMITS", cta: "Go Premium",
+      { name: "Premium", planKey: "premium", monthly: "€15", desc: "For an intensive job search", highlighted: false, badge: "NO LIMITS", cta: "Go Premium",
         features: [
           { text: "Everything in Pro", ok: true },
           { text: "Unlimited ATS and recruiter scans", ok: true },
@@ -91,7 +91,7 @@ const COPY: Record<"en" | "fr", {
           { text: "Matching d'offres", ok: false },
           { text: "Entraînement à l'entretien", ok: false },
         ] },
-      { name: "Pro", planKey: "pro", monthly: "9 €", desc: "Pour une recherche d'emploi sérieuse", highlighted: true, badge: "LE PLUS CHOISI", cta: "Passer Pro",
+      { name: "Pro", planKey: "pro", monthly: "7 €", desc: "Pour une recherche d'emploi sérieuse", highlighted: true, badge: "LE PLUS CHOISI", cta: "Passer Pro",
         features: [
           { text: "20 scans ATS", ok: true },
           { text: "15 scans recruteur", ok: true },
@@ -103,7 +103,7 @@ const COPY: Record<"en" | "fr", {
           { text: "Coach carrière IA (50 messages)", ok: true },
           { text: "Amélioration des points clés du CV", ok: true },
         ] },
-      { name: "Premium", planKey: "premium", monthly: "19 €", desc: "Pour une recherche intensive", highlighted: false, badge: "SANS LIMITES", cta: "Passer Premium",
+      { name: "Premium", planKey: "premium", monthly: "15 €", desc: "Pour une recherche intensive", highlighted: false, badge: "SANS LIMITES", cta: "Passer Premium",
         features: [
           { text: "Tout le plan Pro", ok: true },
           { text: "Scans ATS et recruteur illimités", ok: true },
