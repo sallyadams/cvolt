@@ -1,4 +1,4 @@
-import LegalPage, { Section, Todo } from "@/components/LegalPage"
+import LegalPage, { Section } from "@/components/LegalPage"
 
 export const metadata = { title: "Politique de confidentialité — cvolt" }
 
@@ -53,8 +53,8 @@ export default async function Confidentialite({ params }: { params: Promise<{ lo
       </Section>
       <Section title="Durée de conservation">
         <p>
-          Vos données sont conservées tant que votre compte est actif, puis supprimées
-          <Todo>délai, ex. 24 mois</Todo> après votre dernière connexion, ou dès que vous supprimez votre compte.
+          Vos données sont conservées tant que votre compte est actif. Lorsque vous supprimez votre compte,
+          elles sont définitivement effacées dans un délai de 30 jours.
           Les données de facturation sont conservées 10 ans (obligation comptable).
         </p>
       </Section>
