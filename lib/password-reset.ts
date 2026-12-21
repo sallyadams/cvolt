@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "crypto"
+import { CONTACT_EMAIL } from "./contact"
 
 export const RESET_TOKEN_TTL_MS = 60 * 60 * 1000 // 1 hour
 
@@ -30,6 +31,7 @@ export async function sendResetEmail(to: string, link: string): Promise<boolean>
     body: JSON.stringify({
       from,
       to,
+      reply_to: CONTACT_EMAIL,
       subject: "Réinitialisez votre mot de passe cvolt",
       html: `<p>Bonjour,</p>
 <p>Vous avez demandé à réinitialiser votre mot de passe cvolt. Cliquez sur le lien ci-dessous pour en choisir un nouveau :</p>

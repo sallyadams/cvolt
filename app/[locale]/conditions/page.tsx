@@ -1,11 +1,12 @@
 import LegalPage, { Section, Todo } from "@/components/LegalPage"
+import { CONTACT_EMAIL } from "@/lib/contact"
 
 export const metadata = { title: "Conditions générales (CGU / CGV) — cvolt" }
 
 export default async function Conditions({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   return (
-    <LegalPage locale={locale} title="Conditions générales d'utilisation et de vente" updated="16 novembre 2026">
+    <LegalPage locale={locale} title="Conditions générales d'utilisation et de vente" updated="21 décembre 2026">
       <Section title="1. Objet">
         <p>
           Ces conditions encadrent l&apos;utilisation de cvolt, service en ligne d&apos;aide à la recherche d&apos;emploi
@@ -37,7 +38,7 @@ export default async function Conditions({ params }: { params: Promise<{ locale:
       <Section title="5. Droit de rétractation">
         <p>
           Vous disposez de 14 jours après la souscription pour vous rétracter (article L221-18 du Code de la consommation),
-          en écrivant à <a href="mailto:salamat.adams@outlook.fr">salamat.adams@outlook.fr</a>. Si vous demandez à utiliser le service immédiatement
+          en écrivant à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Si vous demandez à utiliser le service immédiatement
           et reconnaissez perdre votre droit de rétractation une fois le contenu numérique fourni (article L221-28),
           la rétractation n&apos;est plus possible pour les fonctionnalités déjà utilisées.
         </p>
@@ -63,7 +64,7 @@ export default async function Conditions({ params }: { params: Promise<{ locale:
       </Section>
       <Section title="9. Médiation et droit applicable">
         <p>
-          En cas de litige, contactez-nous d&apos;abord à <a href="mailto:salamat.adams@outlook.fr">salamat.adams@outlook.fr</a>. Vous pouvez ensuite
+          En cas de litige, contactez-nous d&apos;abord à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vous pouvez ensuite
           recourir gratuitement au médiateur de la consommation : <Todo>nom et site du médiateur choisi</Todo>.
           Ces conditions sont soumises au droit français.
         </p>
