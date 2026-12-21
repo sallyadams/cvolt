@@ -90,6 +90,12 @@ export default function LoginPage() {
             </div>
           </div>
 
+          <div className="text-right text-sm">
+            <Link href="/forgot-password" className="font-medium text-indigo-600 hover:text-indigo-500">
+              Mot de passe oublié ?
+            </Link>
+          </div>
+
           {error && (
             <div className="text-red-600 text-sm text-center">{error}</div>
           )}
