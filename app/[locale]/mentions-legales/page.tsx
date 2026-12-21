@@ -25,7 +25,7 @@ export default async function MentionsLegales({ params }: { params: Promise<{ lo
       <Section title="Hébergement">
         <p>
           Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.
-          <br />Base de données hébergée par <Todo>nom et adresse du prestataire de base de données (ex. Neon, Supabase)</Todo>
+          <br />Base de données hébergée par Neon (Databricks), région AWS Virginie du Nord (États-Unis).
         </p>
       </Section>
       <Section title="Propriété intellectuelle">
