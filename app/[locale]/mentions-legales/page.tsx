@@ -18,7 +18,7 @@ export default async function MentionsLegales({ params }: { params: Promise<{ lo
       </Section>
       <Section id="contact" title="Contact">
         <p>
-          E-mail : <a href="mailto:salamat.adams@outlook.fr">salamat.adams@outlook.fr</a>
+          E-mail : <a href="mailto:support@cvolt.app">support@cvolt.app</a>
           <br />Téléphone : 07 67 16 27 84
         </p>
       </Section>
