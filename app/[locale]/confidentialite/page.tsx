@@ -5,7 +5,7 @@ export const metadata = { title: "Politique de confidentialité — cvolt" }
 export default async function Confidentialite({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   return (
-    <LegalPage locale={locale} title="Politique de confidentialité" updated="16 novembre 2026">
+    <LegalPage locale={locale} title="Politique de confidentialité" updated="22 décembre 2026">
       <Section title="Responsable du traitement">
         <p>
           SERVICE FLOW OPERATIONS, EURL (société en cours d&apos;immatriculation), joignable à <a href="mailto:salamat.adams@outlook.fr">salamat.adams@outlook.fr</a>,
@@ -42,7 +42,7 @@ export default async function Confidentialite({ params }: { params: Promise<{ lo
         <ul>
           <li>Anthropic PBC (États-Unis) — traitement par IA.</li>
           <li>Stripe (Irlande / États-Unis) — paiement.</li>
-          <li>Vercel Inc. (États-Unis) — hébergement du site.</li>
+          <li>Vercel Inc. (États-Unis) — hébergement du site et mesure d&apos;audience facultative.</li>
           <li>Neon (Databricks), région AWS Virginie du Nord (États-Unis) — stockage des comptes et des CV.</li>
           <li>Les employeurs qui publient une offre sur cvolt reçoivent uniquement les candidatures que vous leur envoyez vous-même.</li>
         </ul>
@@ -61,9 +61,27 @@ export default async function Confidentialite({ params }: { params: Promise<{ lo
       <Section title="Cookies">
         <p>
           cvolt utilise uniquement des cookies strictement nécessaires (maintien de votre connexion et sécurité).
-          Ils ne nécessitent pas de consentement. Nous n&apos;utilisons pas de cookies publicitaires ni de traceurs
-          de mesure d&apos;audience. Si cela change, nous vous demanderons votre accord au préalable.
+          Ils ne nécessitent pas de consentement. Nous n&apos;utilisons pas de cookies publicitaires.
         </p>
+      </Section>
+      <Section title={locale === "en" ? "Optional audience measurement" : "Mesure d’audience facultative"}>
+        {locale === "en" ? (
+          <p>
+            With your consent, Vercel Web Analytics measures visits to public CVolt pages to help us improve the service.
+            It collects page visits and technical statistics (such as device type, approximate location and referrer), without advertising cookies.
+            We exclude private pages, URL query strings, CV contents, and account details. Vercel discards visitor session identifiers after 24 hours.
+            Your choice is stored in your browser for up to 180 days. Refusing does not affect access; you can withdraw consent at any time using
+            the Audience preferences button on public pages. <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics privacy information</a>.
+          </p>
+        ) : (
+          <p>
+            Avec votre consentement, Vercel Web Analytics mesure les visites sur les pages publiques de CVolt afin d&apos;améliorer le service.
+            Il recueille la fréquentation et des statistiques techniques (type d&apos;appareil, localisation approximative et provenance), sans cookies publicitaires.
+            Les pages privées, paramètres d&apos;URL, contenus des CV et données de compte sont exclus. Vercel supprime les identifiants de session de visite après 24 heures.
+            Votre choix est mémorisé dans votre navigateur pendant 180 jours maximum. Le refus ne restreint pas l&apos;accès ; vous pouvez retirer votre consentement à tout moment
+            via le bouton Préférences d&apos;audience sur les pages publiques. <a href="https://vercel.com/docs/analytics/privacy-policy">Informations sur la confidentialité de Vercel Web Analytics</a>.
+          </p>
+        )}
       </Section>
       <Section title="Vos droits">
         <p>
