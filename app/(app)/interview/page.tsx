@@ -162,7 +162,7 @@ export default function InterviewReadinessPage() {
   }
 
   if (status === 'loading' || loading) {
-    return <div className="min-h-screen bg-gray-50 flex items-center justify-center"><LoadingState message="Loading…" subMessage="" /></div>
+    return <div className="min-h-screen bg-gray-50 flex items-center justify-center"><LoadingState message="Chargement…" subMessage="" /></div>
   }
 
   return (
@@ -170,24 +170,24 @@ export default function InterviewReadinessPage() {
       <div className="max-w-3xl mx-auto px-4 py-8">
 
         <div className="mb-7">
-          <h1 className="text-3xl font-bold text-gray-900">Interview Prep</h1>
-          <p className="mt-1.5 text-gray-500 text-sm">Readiness score · Likely questions · Suggested answers · Practice tips</p>
+          <h1 className="text-3xl font-bold text-gray-900">Préparation aux entretiens</h1>
+          <p className="mt-1.5 text-gray-500 text-sm">Score de préparation · Questions probables · Réponses suggérées · Conseils</p>
         </div>
 
         {/* Input form — hide after results */}
         {!inlineResult && (
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 mb-6">
-            <h2 className="font-semibold text-gray-900 mb-4">Analyze Interview Readiness</h2>
+            <h2 className="font-semibold text-gray-900 mb-4">Analyser ma préparation</h2>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Your CV</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Votre CV</label>
                 <select
                   value={selectedCvId}
                   onChange={e => setSelectedCvId(e.target.value)}
                   className="block w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 bg-white"
                 >
-                  <option value="">Select a CV…</option>
+                  <option value="">Choisissez un CV…</option>
                   {cvs.map(cv => <option key={cv.id} value={cv.id}>{cv.title}</option>)}
                 </select>
               </div>
@@ -195,7 +195,7 @@ export default function InterviewReadinessPage() {
               {jobs.length > 0 && (
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Saved job <span className="text-gray-400 font-normal">(or paste below)</span>
+                    Saved job <span className="text-gray-400 font-normal">(ou collez ci-dessous)</span>
                   </label>
                   <select
                     value={selectedJobId}
@@ -203,7 +203,7 @@ export default function InterviewReadinessPage() {
                     disabled={!!jobDescriptionText.trim()}
                     className="block w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 bg-white disabled:opacity-50"
                   >
-                    <option value="">Select a saved job…</option>
+                    <option value="">Choisissez une offre enregistrée…</option>
                     {jobs.map(j => <option key={j.id} value={j.id}>{j.title} at {j.company}</option>)}
                   </select>
                 </div>
@@ -212,7 +212,7 @@ export default function InterviewReadinessPage() {
               {/* URL import */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Import from job URL <span className="text-gray-400 font-normal">(optional)</span>
+                  Import from job URL <span className="text-gray-400 font-normal">(facultatif)</span>
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -228,7 +228,7 @@ export default function InterviewReadinessPage() {
                     disabled={!importUrl.trim() || importing}
                     className="bg-gray-100 text-gray-700 px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap transition-colors"
                   >
-                    {importing ? 'Importing…' : 'Import'}
+                    {importing ? 'Import…' : 'Importer'}
                   </button>
                 </div>
                 {importError && <p className="text-red-600 text-xs mt-1.5">{importError}</p>}
@@ -236,13 +236,13 @@ export default function InterviewReadinessPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  {jobs.length ? 'Or paste job description' : 'Job description'}
+                  {jobs.length ? 'Ou collez la description du poste' : 'Description du poste'}
                 </label>
                 <textarea
                   value={jobDescriptionText}
                   onChange={e => { setJobDescriptionText(e.target.value); if (e.target.value.trim()) setSelectedJobId('') }}
                   rows={5}
-                  placeholder="Paste the job description here…"
+                  placeholder="Collez ici la description du poste…"
                   className="block w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 resize-none"
                 />
               </div>
@@ -259,10 +259,15 @@ export default function InterviewReadinessPage() {
                 {analyzing ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Analyzing your readiness…
+                    Analyse de votre préparation…
                   </span>
-                ) : 'Analyze Interview Readiness'}
+                ) : 'Analyser ma préparation'}
               </button>
+              {!canAnalyze && !analyzing && (
+                <p className="text-center text-xs text-gray-500 -mt-1">
+                  Choisissez un CV, puis une offre enregistrée ou collez la description du poste.
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -270,7 +275,7 @@ export default function InterviewReadinessPage() {
         {/* Generating placeholder */}
         {analyzing && (
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-            <LoadingState message="Analyzing your interview readiness…" subMessage="Generating 6 tailored interview questions with answers" />
+            <LoadingState message="Analyse de votre préparation…" subMessage="Génération de 6 questions d'entretien avec réponses adaptées" />
           </div>
         )}
 
