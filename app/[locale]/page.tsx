@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -10,6 +10,29 @@ const navy = "#0a0e27";
 const purple = "#7c5cfc";
 const purpleHover = "#6a4be0";
 const purpleLight = "#f0edff";
+
+// Reel with sound. Browsers block sound autoplay until the visitor interacts with the page,
+// so we try to start it right away and, if blocked, start it on the first tap, click, key or scroll.
+function ReelVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    let cleanup = () => {};
+    v.play().catch(() => {
+      const start = () => { v.play().catch(() => {}); cleanup(); };
+      const events = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
+      cleanup = () => events.forEach((e) => window.removeEventListener(e, start));
+      events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+    });
+    return () => cleanup();
+  }, []);
+  return (
+    <div style={{ maxWidth: 360, margin: "0 auto 60px", borderRadius: 24, overflow: "hidden", boxShadow: "0 20px 60px rgba(0,0,0,0.4)" }}>
+      <video ref={ref} src="/videos/cvolt-reel.mp4" autoPlay controls playsInline preload="auto" style={{ width: "100%", display: "block" }} />
+    </div>
+  );
+}
 const white = "#ffffff";
 const gray50 = "#f8f9fe";
 const gray600 = "#64748b";
@@ -214,14 +237,14 @@ export default function LandingPage() {
               {t("hero.subtitle")}
             </p>
 
-            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 48 }}>
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 14 }}>
               <Link href={`/${locale}/signup`} style={{
                 background: purple, color: white, fontWeight: 700, fontSize: 16,
                 padding: "14px 32px", borderRadius: 50, textDecoration: "none",
                 boxShadow: "0 8px 24px rgba(124,92,252,0.4)", display: "inline-flex", alignItems: "center", gap: 8,
                 transition: "all 0.2s",
               }}>
-                {t("hero.ctaPrimary")}
+                {t("hero.ctaTest")}
               </Link>
               <a href="#how-it-works" style={{
                 background: "rgba(255,255,255,0.08)", color: white, fontWeight: 600, fontSize: 16,
@@ -232,6 +255,11 @@ export default function LandingPage() {
                 {t("hero.ctaSecondary")}
               </a>
             </div>
+
+            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", margin: "0 0 20px" }}>{t("hero.ctaNote")}</p>
+            {locale === "en" && (
+              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", margin: "0 0 28px", maxWidth: 500 }}>{t("hero.abroad")}</p>
+            )}
 
             {/* Trust bar */}
             <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
@@ -318,6 +346,8 @@ export default function LandingPage() {
               {t("howItWorks.title")}
             </h2>
           </div>
+
+          <ReelVideo />
 
           <div style={{ display: "grid", gap: 24 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {(t.raw("howItWorks.steps") as Array<{ num: string; title: string; desc: string }>).map((step, i) => (

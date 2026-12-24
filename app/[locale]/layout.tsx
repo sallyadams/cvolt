@@ -13,14 +13,14 @@ type Props = {
 
 const META: Record<string, Metadata> = {
   fr: {
-    title: "cvolt — Transformez votre CV en entretiens",
+    title: "CVolt — Transformez votre CV en entretiens",
     description:
-      "Score ATS gratuit, CV et lettre de motivation adaptés à chaque offre, préparation d'entretien avec l'IA. Commencez gratuitement.",
+      "Créez un compte gratuit pour un score ATS, un CV et une lettre de motivation adaptés à chaque offre, et une préparation d'entretien avec l'IA.",
   },
   en: {
-    title: "cvolt — Turn your CV into interviews",
+    title: "CVolt — Turn your CV into interviews",
     description:
-      "Free ATS score, a CV and cover letter tailored to each job, and AI interview practice. Start for free.",
+      "Create a free account for an ATS score, a CV and cover letter tailored to each job, and AI interview practice.",
   },
 };
 
