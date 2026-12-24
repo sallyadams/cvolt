@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "cvolt",
+    "brand": "CVolt",
     "howItWorks": "Comment ça marche",
     "features": "Fonctionnalités",
     "pricing": "Tarifs",
@@ -11,14 +11,16 @@
   "hero": {
     "eyebrow": "Votre coach carrière IA",
     "headline": "Transformez votre CV en entretiens",
-    "subtitle": "Score ATS gratuit, CV et lettre adaptés à chaque offre, puis préparation d'entretien avec l'IA. Tout en un.",
+    "subtitle": "Un compte gratuit vous donne un score ATS, un CV et une lettre adaptés à chaque offre, puis une préparation d'entretien avec l'IA. Tout en un.",
     "ctaPrimary": "Commencer gratuitement →",
     "ctaSecondary": "Voir comment ça marche",
-    "trust1": "Gratuit pour commencer",
+    "trust1": "Compte gratuit pour commencer",
     "trust2": "Propulsé par l'IA",
-    "trust3": "Score ATS gratuit",
+    "trust3": "1 scan ATS gratuit",
     "headlineStart": "Transformez votre CV en",
-    "headlineAccent": "entretiens."
+    "headlineAccent": "entretiens.",
+    "ctaTest": "Tester mon CV gratuitement",
+    "ctaNote": "Compte gratuit · 1 scan ATS inclus"
   },
   "problem": {
     "eyebrow": "Le Problème",
@@ -34,7 +36,7 @@
   },
   "solution": {
     "eyebrow": "La Solution",
-    "title": "cvolt change tout",
+    "title": "CVolt change tout",
     "items": [
       "Créateur de CV intelligent",
       "Matching d'emplois par IA",
@@ -70,7 +72,7 @@
     ]
   },
   "whyDifferent": {
-    "eyebrow": "Pourquoi cvolt est différent",
+    "eyebrow": "Pourquoi CVolt est différent",
     "title": "Tout ce dont vous avez besoin pour réussir",
     "items": [
       {
@@ -83,7 +85,7 @@
       },
       {
         "title": "Optimisation IA",
-        "desc": "Votre CV s'améliore automatiquement"
+        "desc": "Des suggestions IA pour améliorer votre CV"
       },
       {
         "title": "Suivi des candidatures",
@@ -96,19 +98,18 @@
     ]
   },
   "journey": {
-    "eyebrow": "Parcours utilisateur réel",
+    "eyebrow": "Exemple de parcours",
     "title": "Moins d'effort. De meilleurs résultats.",
     "before": {
-      "label": "Avant cvolt",
+      "label": "Avant CVolt",
       "desc": "Envoyer 50 CV → Pas de réponses"
     },
     "after": {
-      "label": "Après cvolt",
+      "label": "Après CVolt",
       "steps": [
         "CV optimisé",
         "10 candidatures ciblées",
-        "3 entretiens",
-        "1 offre d'emploi"
+        "Préparez l'entretien"
       ]
     }
   },
@@ -136,7 +137,7 @@
   },
   "pricing": {
     "eyebrow": "Tarifs",
-    "title": "Commencez gratuitement, évoluez avec nous",
+    "title": "Commencez avec un compte gratuit, puis évoluez",
     "subtitle": "Pas de frais cachés. Annulez à tout moment.",
     "plans": [
       {
@@ -149,7 +150,7 @@
           "1 scan ATS",
           "Suivi des candidatures"
         ],
-        "cta": "Commencer",
+        "cta": "Créer un compte gratuit",
         "highlighted": false
       },
       {
@@ -188,26 +189,26 @@
   },
   "vision": {
     "eyebrow": "Notre Vision",
-    "title": "cvolt n'est pas juste une app emploi. C'est un moteur de carrière.",
+    "title": "CVolt n'est pas juste une app emploi. C'est un moteur de carrière.",
     "points": [
       "De la recherche d'emploi",
       "À la croissance de carrière",
       "À la stabilité des revenus"
     ],
     "quote": "Nous ne vous aidons pas juste à postuler — nous vous aidons à gagner.",
-    "signature": "— L'équipe cvolt"
+    "signature": "— L'équipe CVolt"
   },
   "cta": {
-    "title": "Lancez-vous avec cvolt aujourd'hui",
+    "title": "Lancez-vous avec CVolt aujourd'hui",
     "subtitle": "Votre prochain entretien commence ici.",
     "points": [
       "Construisez votre CV",
       "Postulez plus intelligemment",
       "Soyez embauché plus vite"
     ],
-    "button": "Commencer gratuitement",
+    "button": "Tester mon CV gratuitement",
     "employers": "Vous êtes employeur ? Contactez-nous",
-    "webButton": "Commencer sur le web — Gratuit"
+    "webButton": "Commencer sur le web — Compte gratuit"
   },
   "footer": {
     "tagline": "Votre Carrière. Votre Avenir. Notre Mission.",

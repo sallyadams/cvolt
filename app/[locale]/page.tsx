@@ -214,14 +214,14 @@ export default function LandingPage() {
               {t("hero.subtitle")}
             </p>
 
-            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 48 }}>
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 14 }}>
               <Link href={`/${locale}/signup`} style={{
                 background: purple, color: white, fontWeight: 700, fontSize: 16,
                 padding: "14px 32px", borderRadius: 50, textDecoration: "none",
                 boxShadow: "0 8px 24px rgba(124,92,252,0.4)", display: "inline-flex", alignItems: "center", gap: 8,
                 transition: "all 0.2s",
               }}>
-                {t("hero.ctaPrimary")}
+                {t("hero.ctaTest")}
               </Link>
               <a href="#how-it-works" style={{
                 background: "rgba(255,255,255,0.08)", color: white, fontWeight: 600, fontSize: 16,
@@ -232,6 +232,11 @@ export default function LandingPage() {
                 {t("hero.ctaSecondary")}
               </a>
             </div>
+
+            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", margin: "0 0 20px" }}>{t("hero.ctaNote")}</p>
+            {locale === "en" && (
+              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", margin: "0 0 28px", maxWidth: 500 }}>{t("hero.abroad")}</p>
+            )}
 
             {/* Trust bar */}
             <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>

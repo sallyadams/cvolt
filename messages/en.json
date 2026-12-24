@@ -1,6 +1,6 @@
 {
   "nav": {
-    "brand": "cvolt",
+    "brand": "CVolt",
     "howItWorks": "How it works",
     "features": "Features",
     "pricing": "Pricing",
@@ -11,14 +11,17 @@
   "hero": {
     "eyebrow": "Your AI career coach",
     "headline": "Turn your CV into interviews",
-    "subtitle": "Free ATS score, a CV and cover letter tailored to each job, then AI interview practice. All in one place.",
+    "subtitle": "A free account gives you an ATS score, a CV and cover letter tailored to each job, then AI interview practice. All in one place.",
     "ctaPrimary": "Start for free →",
     "ctaSecondary": "See how it works",
-    "trust1": "Free to start",
+    "trust1": "Free account to start",
     "trust2": "AI-powered",
-    "trust3": "Free ATS score",
+    "trust3": "1 free ATS scan",
     "headlineStart": "Turn your CV into",
-    "headlineAccent": "interviews."
+    "headlineAccent": "interviews.",
+    "ctaTest": "Test my CV free",
+    "ctaNote": "Free account · 1 ATS scan included",
+    "abroad": "Applying for jobs abroad? Check your CV against ATS filters before you apply."
   },
   "problem": {
     "eyebrow": "The Problem",
@@ -34,7 +37,7 @@
   },
   "solution": {
     "eyebrow": "The Solution",
-    "title": "cvolt changes everything",
+    "title": "CVolt changes everything",
     "items": [
       "Smart CV builder",
       "AI-powered job matching",
@@ -70,7 +73,7 @@
     ]
   },
   "whyDifferent": {
-    "eyebrow": "Why cvolt is Different",
+    "eyebrow": "Why CVolt is Different",
     "title": "Everything you need to win",
     "items": [
       {
@@ -83,7 +86,7 @@
       },
       {
         "title": "AI Optimisation",
-        "desc": "Your CV improves automatically"
+        "desc": "AI suggestions to improve your CV"
       },
       {
         "title": "Application Tracking",
@@ -96,19 +99,18 @@
     ]
   },
   "journey": {
-    "eyebrow": "Real User Journey",
+    "eyebrow": "Example journey",
     "title": "Less effort. Better results.",
     "before": {
-      "label": "Before cvolt",
+      "label": "Before CVolt",
       "desc": "Sending 50 CVs → No replies"
     },
     "after": {
-      "label": "After cvolt",
+      "label": "After CVolt",
       "steps": [
         "Optimised CV",
         "10 Targeted Applications",
-        "3 Interviews",
-        "1 Job Offer"
+        "Prepare for the interview"
       ]
     }
   },
@@ -136,7 +138,7 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Start free, grow with us",
+    "title": "Start with a free account, then grow",
     "subtitle": "No hidden fees. Cancel anytime.",
     "plans": [
       {
@@ -149,7 +151,7 @@
           "1 ATS scan",
           "Application tracker"
         ],
-        "cta": "Start free",
+        "cta": "Create free account",
         "highlighted": false
       },
       {
@@ -188,26 +190,26 @@
   },
   "vision": {
     "eyebrow": "Our Vision",
-    "title": "cvolt is not just a job app. It's a career engine.",
+    "title": "CVolt is not just a job app. It's a career engine.",
     "points": [
       "From job search",
       "To career growth",
       "To income stability"
     ],
     "quote": "We don't just help you apply — we help you win.",
-    "signature": "— The cvolt team"
+    "signature": "— The CVolt team"
   },
   "cta": {
-    "title": "Get started with cvolt today",
+    "title": "Get started with CVolt today",
     "subtitle": "Your next interview starts here.",
     "points": [
       "Build your CV",
       "Apply smarter",
       "Get hired faster"
     ],
-    "button": "Get Started Free",
+    "button": "Test my CV free",
     "employers": "Are you an employer? Contact us",
-    "webButton": "Start on Web — Free"
+    "webButton": "Start on Web — Free account"
   },
   "footer": {
     "tagline": "Your Career. Your Future. Our Mission.",
